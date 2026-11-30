@@ -6,7 +6,7 @@ Configure remote management on Cisco routers with Telnet, then with SSH, and cap
 ## Topology
 Two Cisco 7200 routers connected through FastEthernet, each with a switch and a PC. Built in GNS3 and captured with Wireshark on the link between the routers.
 
-![topology](topology.png)
+The full topology is in the project file `Telnet&SSH.gns3`, open it in GNS3.
 
 | Device | Interface | IP address |
 |---|---|---|
