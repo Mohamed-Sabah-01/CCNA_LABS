@@ -40,11 +40,11 @@ To leave the session open and go back to R1, press Ctrl+Shift+6 then x. To close
 ### Capture (Follow TCP Stream)
 R1 to R2:
 
-![telnet r1 to r2](telnet-r1-to-r2.png)
+![telnet r1 to r2](telnet-r1-to-r2.jpeg)
 
 R2 to R1:
 
-![telnet r2 to r1](telnet-r2-to-r1.png)
+![telnet r2 to r1](telnet-r2-to-r1.jpeg)
 
 **Result:** the username, the password and the enable password appear in clear text. Anyone sniffing the link can read them.
 
@@ -73,11 +73,11 @@ ssh -l user 1.1.1.2
 ### Capture (Follow TCP Stream)
 R2 to R1:
 
-![ssh r2 to r1](ssh-r2-to-r1.png)
+![ssh r2 to r1](ssh-r2-to-r1.jpeg)
 
 R1 to R2:
 
-![ssh r1 to r2](ssh-r1-to-r2.png)
+![ssh r1 to r2](ssh-r1-to-r2.jpeg)
 
 **Result:** the session is encrypted (ssh-rsa key exchange, aes128-cbc). No username or password can be read.
 
