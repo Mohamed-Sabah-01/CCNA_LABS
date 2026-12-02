@@ -6,9 +6,9 @@ Recover access to a Cisco router when the enable and console passwords are unkno
 ## Topology
 One Cisco 2911 router (R1) connected to PC0 with a console cable. The recovery is done through the console, so no network connection is needed.
 
-Tool: Cisco Packet Tracer.
+Tool: Cisco Packet Tracer. Lab file: `router-password-recovery.pkt`.
 
-![Topology](images/01-topology.png)
+![Topology](01-topology.png)
 
 ## How it works
 The router reads its saved configuration (startup-config, which holds the passwords) at boot. The configuration register decides this behavior:
@@ -21,7 +21,7 @@ So the idea is: boot without the saved config, load it manually into RAM, change
 ## Step 0: Initial setup (before recovery)
 Set the hostname, enable secret, console password, a local user and SSH, then save with `write memory`.
 
-![Before: login works](images/02-before-login.png)
+![Before: login works](02-before-login.png)
 
 ## Step 1: Enter ROMMON
 Reload the router and press Ctrl+C during boot until the `rommon 1 >` prompt appears.
@@ -33,12 +33,12 @@ reset
 ```
 `confreg 0x2142` makes the next boot skip startup-config. `reset` reboots the router.
 
-![ROMMON and confreg](images/03-rommon-confreg.png)
+![ROMMON and confreg](03-rommon-confreg.png)
 
 ## Step 3: Enter without a password
 Answer `no` to the initial configuration dialog. The router opens with no password.
 
-![No password prompt](images/04-no-password.png)
+![No password prompt](04-no-password.png)
 
 ## Step 4: Restore the config and change the passwords
 ```
@@ -55,17 +55,17 @@ write memory
 ```
 `copy startup-config running-config` loads the old configuration into RAM (the old passwords come with it), then the new ones replace them. `config-register 0x2102` restores the normal boot behavior, and `write memory` saves everything.
 
-![Config changes](images/05-config-changes.png)
-![Config saved](images/06-saved.png)
+![Config changes](05-config-changes.png)
+![Config saved](06-saved.png)
 
 ## Step 5: Verify
 Reload the router and log in with the new password.
 
-![Login with new password](images/07-new-login.png)
+![Login with new password](07-new-login.png)
 
 `show version` must end with `Configuration register is 0x2102`.
 
-![Register is 0x2102](images/08-show-version.png)
+![Register is 0x2102](08-show-version.png)
 
 ## Key takeaways
 - Password recovery needs physical (console) access to the router, which is why physical security matters.
